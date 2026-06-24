@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 智能体平台 · 登录</title>
+  <!-- 外部样式表 -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- jQuery（BootCDN）-->
+  <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+</head>
+<body>
+  <div id="toast-container"></div>
+
+  <!-- 登录/注册卡片：盒子模型 -->
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <h1>🤖 AI 智能体平台</h1>
+      <p class="subtitle">登录或注册以开始</p>
+
+      <!-- 表单 -->
+      <form id="auth-form" onsubmit="return false;">
+        <div class="form-row">
+          <label for="username">用户名</label>
+          <input type="text" id="username" placeholder="请输入用户名" required>
+        </div>
+        <div class="form-row">
+          <label for="password">密码</label>
+          <input type="password" id="password" placeholder="至少 6 位" required>
+        </div>
+        <div class="btn-group">
+          <button type="button" id="btn-login" class="btn-block">登录</button>
+          <button type="button" id="btn-register" class="btn-secondary btn-block">注册</button>
+        </div>
+      </form>
+      <p id="auth-tip" class="tip"></p>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

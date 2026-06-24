@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>智能体广场</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+</head>
+<body>
+  <div id="toast-container"></div>
+
+  <!-- 顶栏：层定位 position: fixed -->
+  <div class="topbar">
+    <div class="brand">🤖 <span>AI</span> 智能体平台</div>
+    <div class="right">
+      <span class="username" id="nav-username"></span>
+      <button class="btn-secondary" id="btn-logout">退出</button>
+    </div>
+  </div>
+
+  <div class="page-with-topbar">
+    <div class="container">
+      <div class="page-head">
+        <h2>智能体广场</h2>
+        <button id="btn-new">+ 新建智能体</button>
+      </div>
+      <!-- 卡片网格：jQuery 动态填充 -->
+      <div class="agent-grid" id="agent-grid">
+        <div class="empty">加载中...</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/square.js"></script>
+</body>
+</html>

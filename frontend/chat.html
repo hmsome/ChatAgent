@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>对话</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+</head>
+<body>
+  <div id="toast-container"></div>
+
+  <div class="chat-app">
+    <!-- 左侧栏：会话历史（模仿 ChatGPT）-->
+    <aside class="chat-sidebar">
+      <button class="sidebar-new" id="btn-new-chat">
+        <span class="edit-icon">✎</span> 新建对话
+      </button>
+      <div class="conv-list" id="conv-list">
+        <div class="conv-empty muted">暂无历史对话</div>
+      </div>
+      <div class="sidebar-foot">
+        <a href="square.html" class="sidebar-link">← 返回智能体广场</a>
+      </div>
+    </aside>
+
+    <!-- 右侧主区 -->
+    <main class="chat-main">
+      <!-- 顶部：智能体名 + 模型选择器 -->
+      <div class="chat-topbar">
+        <div class="topbar-left">
+          <span class="agent-dot" id="agent-dot"></span>
+          <span class="agent-name" id="agent-name">加载中...</span>
+        </div>
+
+        <!-- 模型选择器：点击弹出竖向下拉 -->
+        <div class="model-picker" id="model-picker">
+          <button class="model-picker-btn" id="model-btn">
+            <span id="model-label">deepseek-v4-flash</span>
+            <span class="caret">▾</span>
+          </button>
+          <div class="model-menu" id="model-menu">
+            <div class="model-option selected" data-mode="text" data-name="deepseek-v4-flash">
+              <span class="mo-icon">💬</span>
+              <div class="mo-text">
+                <div class="mo-name">deepseek-v4-flash</div>
+                <div class="mo-desc">文字对话</div>
+              </div>
+            </div>
+            <div class="model-option" data-mode="image" data-name="auto-image">
+              <span class="mo-icon">🎨</span>
+              <div class="mo-text">
+                <div class="mo-name">auto-image</div>
+                <div class="mo-desc">文生图</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 消息流 -->
+      <div class="chat-scroll" id="chat-scroll">
+        <div class="chat-welcome" id="chat-welcome">
+          <div class="welcome-logo">🤖</div>
+          <div class="welcome-title" id="welcome-title">开始对话</div>
+          <div class="welcome-sub muted">输入消息，或上传文件（PDF / Word / txt）让 AI 分析</div>
+        </div>
+        <div class="msg-stream" id="msg-stream"></div>
+      </div>
+
+      <!-- 底部输入区 -->
+      <div class="chat-composer">
+        <div class="composer-box">
+          <div class="attach-area" id="attach-area"></div>
+          <div class="composer-row">
+            <button class="composer-icon" id="btn-attach" title="上传 txt 文件">📎</button>
+            <input type="file" id="file-input" accept=".txt,.md,.text,.csv,.json,.log,.pdf,.docx" hidden>
+            <textarea id="input" placeholder="给智能体发消息..." rows="1"></textarea>
+            <button class="composer-send" id="btn-send" title="发送" disabled>↑</button>
+          </div>
+        </div>
+        <div class="composer-tip muted">AI 生成内容可能出错，请核实重要信息</div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>

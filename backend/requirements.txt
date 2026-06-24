@@ -1,0 +1,15 @@
+# Web framework & extensions
+Flask>=2.3,<3.0
+Flask-SQLAlchemy>=3.1
+Flask-Cors>=4.0
+
+# SQLAlchemy 2.x core dependency.
+# Pin a version that ships a prebuilt cp39 Windows wheel, so you don't need
+# Microsoft Visual C++ Build Tools to install.
+greenlet==3.0.3
+
+# Read .env config
+python-dotenv>=1.0
+
+# Call LLM proxy API
+requests>=2.31

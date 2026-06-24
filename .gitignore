@@ -1,0 +1,32 @@
+# ReCode local database
+.recode
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+*.egg-info/
+
+# 环境变量与密钥（绝不提交）
+.env
+.env.local
+
+# SQLite 数据库（含 Flask instance 目录）
+*.db
+*.sqlite
+*.sqlite3
+instance/
+
+# 临时转换目录
+converted_md/
+
+# Word 文档（不纳入版本管理）
+*.docx
+
+# IDE
+.vscode/
+.idea/
+
+# 本地配置（含密钥，勿提交）
+settings.json

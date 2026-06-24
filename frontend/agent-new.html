@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>新建智能体</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+</head>
+<body>
+  <div id="toast-container"></div>
+
+  <div class="topbar">
+    <div class="brand">🤖 <span>AI</span> 智能体平台</div>
+    <div class="right">
+      <a href="square.html" style="font-size:14px;">← 返回广场</a>
+    </div>
+  </div>
+
+  <div class="page-with-topbar">
+    <div class="container" style="max-width:640px;">
+      <div class="page-head"><h2>新建智能体</h2></div>
+
+      <!-- 表单（input/textarea/color）-->
+      <div class="auth-card" style="width:auto;">
+        <form id="agent-form" onsubmit="return false;">
+          <div class="form-row">
+            <label for="name">名称</label>
+            <input type="text" id="name" placeholder="如：英语翻译官">
+          </div>
+          <div class="form-row">
+            <label for="description">简介</label>
+            <input type="text" id="description" placeholder="一句话介绍这个智能体">
+          </div>
+          <div class="form-row">
+            <label for="avatar_color">头像颜色</label>
+            <input type="color" id="avatar_color" value="#5b8def">
+          </div>
+          <div class="form-row">
+            <label for="system_prompt">
+              系统提示词 (System Prompt)
+              <span class="muted">—— 决定智能体的人设与能力</span>
+            </label>
+            <textarea id="system_prompt" placeholder="例如：你是一位专业英语翻译，把用户输入的中文翻译成地道英文，并简要解释重点词汇。"></textarea>
+          </div>
+          <div class="btn-group">
+            <button type="button" id="btn-submit">创建</button>
+            <button type="button" id="btn-cancel" class="btn-secondary">取消</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/agent-new.js"></script>
+</body>
+</html>
